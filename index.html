@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Someone Special ♡</title>
+  <style>
+    :root {
+      --pink: #f7b9cc;
+      --deep: #d85f8a;
+      --soft: #fff0f5;
+      --paper: #fffdf9;
+      --ink: #684653
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffe2ec, #fff7f0);
+      font-family: Georgia, serif;
+      color: var(--ink);
+      overflow-x: hidden
+    }
+
+    #petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 5
+    }
+
+    .petal {
+      position: absolute;
+      top: -35px;
+      animation: fall linear forwards;
+      opacity: .85
+    }
+
+    @keyframes fall {
+      to {
+        transform: translate3d(var(--drift), 110vh, 0) rotate(650deg);
+        opacity: .15
+      }
+    }
+
+    .wrap {
+      width: min(940px, 94vw);
+      margin: 22px auto;
+      background: #fff9f7;
+      border: 9px solid white;
+      border-radius: 24px;
+      box-shadow: 0 18px 55px #a94e7025;
+      overflow: hidden;
+      position: relative;
+      z-index: 1
+    }
+
+    header {
+      padding: 15px;
+      text-align: center;
+      background: #f9d4df;
+      color: #a54e70;
+      font-size: clamp(19px, 4vw, 28px);
+      letter-spacing: .5px
+    }
+
+    main {
+      min-height: 690px
+    }
+
+    .page {
+      display: none;
+      min-height: 690px;
+      padding: clamp(18px, 5vw, 48px);
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      animation: pageIn .65s ease
+    }
+
+    .page.active {
+      display: flex
+    }
+
+    @keyframes pageIn {
+      from {
+        opacity: 0;
+        transform: translateX(25px) rotateY(-5deg)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    h1 {
+      font-size: clamp(30px, 6vw, 52px);
+      color: #c45e83;
+      margin: 10px 0
+    }
+
+    h2 {
+      color: #c45e83
+    }
+
+    p {
+      font-size: 17px;
+      line-height: 1.7
+    }
+
+    .small {
+      font-size: 13px;
+      color: #a27b88
+    }
+
+    .panel {
+      width: min(470px, 100%);
+      background: white;
+      border: 2px dashed #efabc0;
+      border-radius: 22px;
+      padding: 25px;
+      box-shadow: 0 8px 22px #c27b9220
+    }
+
+    .bigheart {
+      font-size: 52px
+    }
+
+    #display {
+      width: 100%;
+      border: 1px solid #efbfd0;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      font-size: 24px;
+      letter-spacing: 10px;
+      background: #fff8fb;
+      color: #a34f70;
+      min-height: 52px;
+      margin: 10px 0
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px
+    }
+
+    .keypad button {
+      margin: 0;
+      padding: 13px;
+      background: #ffe5ed;
+      color: #98516b;
+      font-size: 20px;
+      border-radius: 13px;
+      box-shadow: none
+    }
+
+    button {
+      border: 0;
+      border-radius: 25px;
+      padding: 12px 23px;
+      background: var(--deep);
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 7px;
+      box-shadow: 0 5px 13px #c45e8330
+    }
+
+    button.alt {
+      background: #f8dce5;
+      color: #98516b
+    }
+
+    button:active {
+      transform: scale(.97)
+    }
+
+    .nav {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap
+    }
+
+    .err {
+      min-height: 22px;
+      color: #c33f68;
+      font-size: 14px
+    }
+
+    .scrapbook {
+      width: min(720px, 100%);
+      background: #fffdf7;
+      border: 1px solid #f2d8dc;
+      padding: 18px;
+      box-shadow: 0 7px 22px #a55e7520;
+      transform: rotate(-.4deg)
+    }
+
+    .photos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+      margin: 18px 0
+    }
+
+    .polaroid {
+      background: white;
+      padding: 9px 9px 25px;
+      box-shadow: 0 5px 16px #85546625;
+      transform: rotate(-2deg)
+    }
+
+    .polaroid:nth-child(even) {
+      transform: rotate(2deg)
+    }
+
+    .polaroid img {
+      display: block;
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      background: #f9e1e9
+    }
+
+    .polaroid span {
+      display: block;
+      padding-top: 9px;
+      font-size: 14px
+    }
+
+    .heroimg {
+      width: min(390px, 90%);
+      height: 260px;
+      object-fit: cover;
+      border: 10px solid white;
+      box-shadow: 0 8px 25px #9e637222;
+      transform: rotate(1deg)
+    }
+
+    .letter {
+      max-width: 680px;
+      width: 100%;
+      padding: clamp(20px, 5vw, 38px);
+      background: repeating-linear-gradient(#fffdf8 0px, #fffdf8 31px, #f3dfe3 32px);
+      text-align: left;
+      line-height: 2;
+      white-space: pre-line;
+      box-shadow: 0 6px 22px #a55e7520
+    }
+
+    .music {
+      position: absolute;
+      right: 14px;
+      top: 12px
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px;
+      color: #ae788b;
+      font-size: 12px
+    }
+
+    @media(max-width:540px) {
+
+      main,
+      .page {
+        min-height: 650px
+      }
+
+      .polaroid img {
+        height: 135px
+      }
+
+      .photos {
+        gap: 9px
+      }
+
+      .wrap {
+        margin: 10px auto;
+        border-width: 6px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="petals"></div>
+  <div class="wrap">
+    <header>♡ A little surprise made with love ♡ <button class="music" id="musicBtn" onclick="toggleMusic()">♫
+        Music</button></header>
+    <main>
+      <!-- PAGE 1: PASSWORD. Change SECRET_PASSWORD in the script below. -->
+      <section class="page active" id="lock">
+        <div class="bigheart">💗 🎀 💗</div>
+        <h1>Look what I made for you!</h1>
+        <p>A little surprise is waiting behind this secret code.</p>
+        <div class="panel">
+          <strong>Enter the special password</strong>
+          <div id="display">••••</div>
+          <div class="keypad">
+            <button onclick="key('1')">1</button><button onclick="key('2')">2</button><button
+              onclick="key('3')">3</button>
+            <button onclick="key('4')">4</button><button onclick="key('5')">5</button><button
+              onclick="key('6')">6</button>
+            <button onclick="key('7')">7</button><button onclick="key('8')">8</button><button
+              onclick="key('9')">9</button>
+            <button onclick="clearCode()">⌫</button><button onclick="key('0')">0</button><button
+              onclick="unlock()">♡</button>
+          </div>
+          <div class="err" id="error"></div>
+          <p class="small">Hint: YOUR PERSONAL HINT HERE</p>
+          <button onclick="unlock()">Unlock my surprise</button>
+        </div>
+      </section>
+
+      <!-- PAGE 2: WELCOME -->
+      <section class="page" id="welcome">
+        <div class="bigheart">🌷</div>
+        <h1>Yay! You made it!</h1>
+        <p>I made this little corner of the internet just for you.<br>Ready to see what's inside?</p>
+        <button onclick="go('gallery')">Let's go ♡</button>
+      </section>
+
+      <!-- PAGE 3: PHOTOS. Put photo1.jpg, photo2.jpg, photo3.jpg and photo4.jpg beside this HTML file. -->
+      <section class="page" id="gallery">
+        <h1>Our little memories</h1>
+        <p>Every picture holds a little piece of happiness.</p>
+        <div class="scrapbook">
+          <div class="photos">
+            <div class="polaroid"><img src="1.jpeg" alt="Memory one"><span>Our lovely moment ♡</span></div>
+            <div class="polaroid"><img src="2.jpeg" alt="Memory two"><span>A day to remember</span></div>
+            <div class="polaroid"><img src="3.jpeg" alt="Memory three"><span>My happy place</span></div>
+            <div class="polaroid"><img src="4.jpeg" alt="Memory four"><span>Always a favourite</span></div>
+          </div>
+          <p class="small">Replace the captions with your own memories.</p>
+        </div>
+        <div class="nav"><button class="alt" onclick="go('welcome')">← Back</button><button
+            onclick="go('birthday')">Next page →</button></div>
+      </section>
+
+      <!-- PAGE 4: BIRTHDAY. Replace birthday.jpg with your photo. -->
+      <section class="page" id="birthday">
+        <div class="bigheart">🎂 ✨ 💐</div>
+        <h1>Happy Birthday!</h1>
+        <img class="heroimg" src="6.png" alt="Birthday memory">
+        <p id="birthdayMessage">May your day be full of laughter, sweet surprises and all the happiness you deserve.
+          Keep smiling and shining. 💗</p>
+        <div class="nav"><button class="alt" onclick="go('gallery')">← Memories</button><button
+            onclick="go('letter')">Read my letter →</button></div>
+      </section>
+
+      <!-- PAGE 5: LETTER. Edit the words between the div tags. -->
+      <section class="page" id="letter">
+        <div class="bigheart">💌</div>
+        <h1>A letter for you</h1>
+        <div class="letter" id="myLetter">Dear 2futiya",
+
+          Happy Birthday, Sanu! ❤️
+
+          I wanted to make something special to remind you how important you are to me and how much you mean in my life.
+
+          Some people enter our lives and slowly become a beautiful part of our everyday happiness. You are one of those
+          special people for me. Your presence, your smile, your little talks, and even the smallest moments we share
+          mean more to me than words can explain.
+
+          I don't know if I tell you this often enough, but you are genuinely special to me. You have a place in my
+          heart that nobody else can replace. I'm grateful for every memory, every laugh, every conversation, and every
+          little moment that has brought us closer.
+
+          On your special day, I wish you endless happiness, peace, success, good health, and everything your heart
+          wishes for. May you always find reasons to smile, strength to overcome every challenge, and people who
+          appreciate you as much as you deserve.
+
+          No matter how life changes or where our journeys take us, I hope you never forget how special you are and how
+          much your existence means to me.
+
+          Never stop being the wonderful, crazy, beautiful person you are. Keep smiling, keep shining, and keep being
+          yourself.
+
+          Happy Birthday once again, Sanu! May this new chapter of your life be filled with beautiful surprises and
+          unforgettable memories.
+
+          With lots of love,
+          Yours, Sanu ♡</div>
+        <div class="nav"><button class="alt" onclick="go('birthday')">← Back</button><button onclick="go('final')">One
+            last thing →</button></div>
+      </section>
+
+      <!-- PAGE 6: FINAL MESSAGE -->
+      <section class="page" id="final">
+        <div class="bigheart">🌸 💗 🌸</div>
+        <h1>And one last thing...</h1>
+        <p id="finalMessage">No matter how many pages I make, words will never be enough to describe how much these
+          memories mean. Here's to many more beautiful moments. ♡</p>
+        <button onclick="go('lock')">Watch again ↻</button>
+      </section>
+    </main>
+    <footer>Made with ♡ for your special day.. Sanu</footer>
+  </div>
+
+  <!-- OPTIONAL MUSIC: place a royalty-free / personally owned audio file named song.mp3 beside this HTML file. -->
+  <audio autoplay="true" id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+  <script>
+    /* ================= PERSONAL SETTINGS =================
+       Change the password and the hint below.
+       NOTE: This is a simple front-end lock, not secure private storage.
+    ======================================================= */
+    const SECRET_PASSWORD = "1221"; // CHANGE THIS PASSWORD
+    const PASSWORD_LENGTH = 4;      // Change if your password has a different number of digits
+    let entered = "";
+    function key(n) {
+      if (entered.length < 12) entered += n;
+      renderCode();
+    }
+    function clearCode() { entered = entered.slice(0, -1); renderCode(); }
+    function renderCode() { document.getElementById("display").textContent = entered ? "●".repeat(entered.length) : "••••"; }
+    function unlock() {
+      if (entered === SECRET_PASSWORD) {
+        document.getElementById("error").textContent = "";
+        entered = ""; renderCode(); go("welcome");
+      } else {
+        document.getElementById("error").textContent = "Oops! That's not the right code. Try again ♡";
+        entered = ""; renderCode();
+      }
+    }
+    function go(id) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    let musicOn = false;
+    function toggleMusic() {
+      const audio = document.getElementById("bgMusic");
+      if (!musicOn) { audio.play().then(() => { musicOn = true; document.getElementById("musicBtn").textContent = "♫ Pause"; }).catch(() => { document.getElementById("musicBtn").textContent = "Tap again for music"; }); }
+      else { audio.pause(); musicOn = false; document.getElementById("musicBtn").textContent = "♫ Music"; }
+    }
+    // Gentle falling flower petals. No external libraries needed.
+    const symbols = ["🌸", "🌷", "💗", "✿"];
+    function makePetal() {
+      const el = document.createElement("span"); el.className = "petal";
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.fontSize = (13 + Math.random() * 17) + "px";
+      el.style.animationDuration = (7 + Math.random() * 7) + "s";
+      el.style.setProperty("--drift", (Math.random() * 180 - 90) + "px");
+      document.getElementById("petals").appendChild(el);
+      setTimeout(() => el.remove(), 15000);
+    }
+    setInterval(makePetal, 650);
+  </script>
+</body>
+
+</html>
